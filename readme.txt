@@ -21,12 +21,14 @@ NOIRÉ is a fragrance e-commerce web application developed using ASP.NET Web For
 
 ## Technologies Used
 
-- **Frontend:** HTML, CSS, ASP.NET Web Forms
-- **Backend:** C#
-- **Database:** Microsoft SQL Server
-- **Database Connectivity:** ADO.NET
-- **Payment Integration:** WCF Payment Service
-- **Development Environment:** Visual Studio
+- ASP.NET Web Forms
+- C#
+- ADO.NET
+- Microsoft SQL Server
+- WCF (Windows Communication Foundation)
+- HTML
+- CSS
+- JavaScript
 
 ## Database
 
@@ -42,7 +44,10 @@ The application follows a two-layer architecture:
 ## Installation and Setup
 
 1. Clone this repository:
-   git clone https://github.com/naa-mi/NOIRE-Fragrance-Ecommerce-Website.git
+
+   ```bash
+   git clone https://github.com/naa-mi/NOIRE---Fragrance-Ecommerce-Website.git
+   ```
 
 2. Open the solution in Visual Studio.
 
@@ -58,4 +63,4 @@ Completed
 
 ---
 
-Developed as a project to gain hands-on experience in ASP.NET Web Forms, C#, ADO.NET, and SQL Server.
+Developed as a project to gain hands-on experience in ASP.NET Web Forms, C#, ADO.NET, WCF, and SQL Server.
