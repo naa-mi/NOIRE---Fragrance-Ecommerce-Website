@@ -1,0 +1,796 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Designpage.Master.cs" Inherits="Project1.Designpage" %>
+
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>NOIRÉ | Fragrance</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet" />
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        rel="stylesheet" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600&display=swap"
+    rel="stylesheet" />
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+
+    <style>
+        :root {
+            --noire-black: #211a1c;
+            --noire-dark: #171717;
+            --noire-burgundy: #70283a;
+            --noire-rose: #ad707b;
+            --noire-ivory: #f3ebe9;
+            --noire-navbar: #f3ebe9;
+            --noire-border: #d8c8c5;
+            --noire-muted: #74666a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--noire-ivory);
+            color: var(--noire-black);
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+        }
+
+        /* NAVBAR */
+
+        .noire-navbar {
+            width: 100%;
+            min-height: 94px;
+            padding: 14px 2.5%;
+            background: var(--noire-navbar);
+            border-bottom: 1px solid var(--noire-border);
+        }
+
+        .noire-navbar > .container-fluid {
+            display: flex;
+            align-items: center;
+        }
+
+        /* LOGO */
+
+        .noire-navbar .navbar-brand {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+            margin: 0 30px 0 0;
+            padding: 0;
+        }
+
+        .noire-navbar .navbar-brand img {
+            display: block;
+            width: auto;
+            height: auto;
+            max-width: 190px;
+            max-height: 64px;
+            object-fit: contain;
+        }
+
+        /* NAVIGATION LINKS */
+
+        .noire-navbar .navbar-collapse {
+            align-items: center;
+        }
+
+        .noire-navbar .navbar-nav {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .noire-navbar .nav-link {
+    position: relative;
+    padding: 16px 9px !important;
+    color: #211a1c !important;
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: 19px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+    
+}
+
+        .noire-navbar .nav-link:hover,
+        .noire-navbar .nav-link:focus {
+            color: var(--noire-burgundy) !important;
+        }
+
+        .noire-navbar .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 9px;
+            right: 9px;
+            bottom: 5px;
+            height: 1px;
+            background: var(--noire-burgundy);
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.25s ease;
+        }
+
+        .noire-navbar .nav-link:hover::after,
+        .noire-navbar .nav-link:focus-visible::after {
+            transform: scaleX(1);
+        }
+
+        /* RIGHT-SIDE ACTIONS */
+
+        .noire-navbar .noire-nav-right {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+            gap: 12px;
+            margin-left: auto;
+        }
+
+        /* SEARCH BAR */
+
+        .noire-navbar .noire-search {
+            display: flex;
+            align-items: center;
+            width: 220px;
+            height: 40px;
+            padding: 0 14px;
+            background: #ffffff;
+            border: 1px solid var(--noire-border);
+            border-radius: 25px;
+            box-sizing: border-box;
+            transition: border-color 0.2s ease;
+        }
+
+        .noire-navbar .noire-search:focus-within {
+            border-color: var(--noire-burgundy);
+        }
+
+        .noire-navbar .noire-search input {
+            flex: 1;
+            width: 100%;
+            min-width: 0;
+            padding: 0;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: var(--noire-black);
+            font-family: 'Montserrat', sans-serif !important;
+            font-size: 12px;
+        }
+
+        .noire-navbar .noire-search input::placeholder {
+            color: var(--noire-muted);
+        }
+
+        .noire-navbar .noire-search a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding-left: 10px;
+            color: var(--noire-burgundy);
+            font-size: 15px;
+            text-decoration: none;
+        }
+
+        .noire-navbar .noire-search a:hover {
+            color: var(--noire-rose);
+        }
+
+        /* WISHLIST AND CART */
+
+        .noire-navbar .nav-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 32px;
+            height: 40px;
+            padding: 0;
+            color: var(--noire-black);
+            font-size: 18px;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .noire-navbar .nav-icon:hover {
+            color: var(--noire-burgundy);
+        }
+
+        /* LOGIN AND REGISTER */
+
+        .noire-navbar .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: 5px;
+        }
+
+        .noire-navbar .nav-login,
+        .noire-navbar .nav-register {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 38px;
+            padding: 0 17px;
+            border-radius: 25px;
+            font-family: 'Montserrat', sans-serif !important;
+            font-size: 12px !important;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+
+        .noire-navbar .nav-login {
+            color: var(--noire-burgundy);
+            background: transparent;
+            border: 1px solid var(--noire-burgundy);
+        }
+
+        .noire-navbar .nav-login:hover {
+            color: #ffffff;
+            background: var(--noire-burgundy);
+        }
+
+        .noire-navbar .nav-register {
+            color: #ffffff;
+            background: var(--noire-burgundy);
+            border: 1px solid var(--noire-burgundy);
+        }
+
+        .noire-navbar .nav-register:hover {
+            color: #ffffff;
+            background: var(--noire-dark);
+            border-color: var(--noire-dark);
+        }
+
+        /* PAGE CONTENT */
+
+        .page-content {
+            min-height: 65vh;
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+        }
+
+        /* FOOTER */
+
+        .noire-footer {
+            padding: 28px 20px;
+            color: var(--noire-muted);
+            text-align: center;
+            background: var(--noire-ivory);
+            border-top: 1px solid var(--noire-border);
+        }
+
+        .noire-footer a {
+            display: inline-block;
+            margin: 5px 12px;
+            color: var(--noire-black);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .noire-footer a:hover {
+            color: var(--noire-burgundy);
+        }
+
+        .footer-copy {
+            margin-top: 14px;
+            color: var(--noire-muted);
+            font-size: 13px;
+            letter-spacing: 0.2px;
+        }
+
+        /* LAPTOPS AND MEDIUM DESKTOPS */
+
+        @media (max-width: 1399px) and (min-width: 992px) {
+            .noire-navbar {
+                padding-right: 1.5%;
+                padding-left: 1.5%;
+            }
+
+            .noire-navbar .navbar-brand {
+                margin-right: 14px;
+            }
+
+            .noire-navbar .navbar-brand img {
+                max-width: 155px;
+                max-height: 52px;
+            }
+
+            .noire-navbar .navbar-nav {
+                gap: 0;
+            }
+
+           .noire-navbar .nav-link {
+    padding-right: 6px !important;
+    padding-left: 6px !important;
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: 17px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0;
+}
+
+            .noire-navbar .nav-link::after {
+                right: 6px;
+                left: 6px;
+            }
+
+            .noire-navbar .noire-nav-right {
+                gap: 7px;
+            }
+
+            .noire-navbar .noire-search {
+                width: 155px;
+                height: 36px;
+                padding: 0 10px;
+            }
+
+            .noire-navbar .noire-search input {
+                font-size: 11px;
+            }
+
+            .noire-navbar .nav-icon {
+                width: 28px;
+                height: 36px;
+                font-size: 16px;
+            }
+
+            .noire-navbar .nav-actions {
+                gap: 5px;
+                margin-left: 3px;
+            }
+
+            .noire-navbar .nav-login,
+            .noire-navbar .nav-register {
+                min-height: 35px;
+                padding: 0 11px;
+                font-size: 11px !important;
+            }
+        }
+
+        /* TABLET AND MOBILE */
+
+        @media (max-width: 991.98px) {
+            .noire-navbar {
+                min-height: 76px;
+                padding: 12px 20px;
+            }
+
+            .noire-navbar .navbar-brand {
+                margin-right: 0;
+            }
+
+            .noire-navbar .navbar-brand img {
+                max-width: 168px;
+                max-height: 56px;
+            }
+
+            .noire-navbar .navbar-toggler {
+                padding: 7px 10px;
+                border: 1px solid var(--noire-border);
+                border-radius: 2px;
+            }
+
+            .noire-navbar .navbar-toggler:focus {
+                box-shadow: 0 0 0 2px rgba(112, 40, 58, 0.15);
+            }
+
+            .noire-navbar .navbar-toggler-icon {
+                filter: brightness(0.35);
+            }
+
+            .noire-navbar .navbar-collapse {
+                padding: 12px 0 5px;
+            }
+
+            .noire-navbar .navbar-nav {
+                align-items: stretch;
+                gap: 0;
+            }
+
+            .noire-navbar .nav-link {
+                padding: 13px 2px !important;
+                font-size: 15px !important;
+            }
+
+            .noire-navbar .nav-link::after {
+                display: none;
+            }
+
+            .noire-navbar .noire-nav-right {
+                justify-content: flex-start;
+                flex-wrap: wrap;
+                gap: 10px;
+                margin: 8px 0 0;
+            }
+
+            .noire-navbar .noire-search {
+                width: min(100%, 280px);
+            }
+
+            .noire-navbar .nav-icon {
+                width: 42px;
+                height: 42px;
+                font-size: 19px;
+            }
+
+            .noire-navbar .nav-actions {
+                margin-left: 8px;
+            }
+
+            .noire-navbar .nav-login,
+            .noire-navbar .nav-register {
+                min-height: 40px;
+                padding: 0 14px;
+                font-size: 12px !important;
+            }
+
+            .noire-footer {
+                padding: 24px 15px;
+            }
+
+            .noire-footer a {
+                margin: 5px 10px;
+                font-size: 13px;
+            }
+
+            .footer-copy {
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .noire-navbar {
+                padding-right: 14px;
+                padding-left: 14px;
+            }
+
+            .noire-navbar .navbar-brand img {
+                max-width: 115px;
+            }
+        }
+
+
+    </style>
+</head>
+
+<body>
+    <form id="form1" runat="server">
+
+        <!-- NAVIGATION BAR -->
+
+        <nav class="navbar navbar-expand-lg noire-navbar">
+            <div class="container-fluid p-0">
+
+                <a class="navbar-brand" href="Home.aspx">
+                    <img src="Photos/logonoir.png" alt="NOIRÉ" />
+                </a>
+
+                <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#noireNavbar"
+                    aria-controls="noireNavbar"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="noireNavbar">
+
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="Home.aspx">Home</a>
+                        </li>
+
+                        <li class="nav-item">
+                           <a class="nav-link" href="Product.aspx?cat_id=1">Perfumes</a>
+                        </li>
+
+                        <li class="nav-item">
+                             <a class="nav-link" href="Product.aspx?cat_id=2">Oud</a>
+                        </li>
+
+                        <li class="nav-item">
+                             <a class="nav-link" href="Product.aspx?cat_id=3">Candles</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="Product.aspx?cat_id=5">Reed Diffusers</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="Product.aspx?cat_id=6">Gift Sets</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="Feedback.aspx">Contact Us</a>
+                        </li>
+
+                      <%--  <li class="nav-item">
+                            <a class="nav-link" href="Contact.aspx">Contact</a>
+                        </li>--%>
+
+                    </ul>
+
+                    <!-- NAVBAR ACTIONS -->
+
+                    <div class="noire-nav-right">
+<div class="noire-search">
+    <asp:TextBox ID="txtSearch" runat="server"
+        placeholder="Search fragrances...">
+    </asp:TextBox>
+
+    <asp:LinkButton ID="btnSearch" runat="server"
+        OnClick="btnSearch_Click">
+        <i class="fa-solid fa-magnifying-glass"></i>
+    </asp:LinkButton>
+</div>
+
+                       <%-- <a href="Wishlist.aspx" class="nav-icon"
+                            title="Wishlist" aria-label="Wishlist">
+                            <i class="fa-regular fa-heart"></i>
+                        </a>--%>
+
+                        <a href="AddtoCart.aspx" class="nav-icon"
+                            title="Shopping Cart" aria-label="Shopping Cart">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </a>
+
+                        <div class="nav-actions">
+                            <a href="Login.aspx" class="nav-login">Login</a>
+                            <a href="UserRegister.aspx" class="nav-register">Register</a>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </nav>
+
+        <!-- PAGE CONTENT -->
+
+        <main class="page-content">
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </main>
+
+        <!-- FOOTER -->
+<!-- NOIRÉ FOOTER -->
+
+<style>
+    .footer {
+        background: #ffffff;
+        padding: 50px 0 0;
+        color: #333333;
+        font-family: "Montserrat", sans-serif;
+        border-top: 1px solid #eeeeee;
+    }
+
+    .footer .container {
+        max-width: 1200px;
+        width: 90%;
+        margin: 0 auto;
+    }
+
+    .footer-grid {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1.3fr 1.5fr;
+        gap: 45px;
+        padding-bottom: 40px;
+    }
+
+    .footer__logo {
+        font-family: Georgia, serif;
+        font-size: 32px;
+        letter-spacing: 4px;
+        color: #70283a;
+        margin-bottom: 15px;
+    }
+
+    .footer__about p,
+    .footer__newsletter p {
+        color: #777777;
+        font-size: 14px;
+        line-height: 1.8;
+        margin-bottom: 20px;
+    }
+
+    .footer__widget h6,
+    .footer__newsletter h6 {
+        color: #222222;
+        font-size: 14px;
+        font-weight: 600;
+        margin: 5px 0 22px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .footer__widget ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .footer__widget li {
+        margin-bottom: 12px;
+    }
+
+    .footer__widget a {
+        color: #777777;
+        font-size: 14px;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .footer__widget a:hover {
+        color: #70283a;
+    }
+
+    .footer__newsletter form {
+        display: flex;
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .footer__newsletter input {
+        width: 100%;
+        min-width: 0;
+        padding: 12px;
+        border: 1px solid #dddddd;
+        outline: none;
+        font-size: 13px;
+        box-sizing: border-box;
+    }
+
+    .footer__newsletter button {
+        padding: 12px 16px;
+        border: none;
+        background: #70283a;
+        color: #ffffff;
+        font-size: 12px;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+
+    .footer__social {
+        display: flex;
+        gap: 15px;
+    }
+
+    .footer__social a {
+        color: #555555;
+        font-size: 13px;
+        text-decoration: none;
+    }
+
+    .footer__social a:hover {
+        color: #70283a;
+    }
+
+    .footer__copyright {
+        border-top: 1px solid #eeeeee;
+        padding: 20px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .footer__copyright p {
+        color: #888888;
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .footer__copyright span {
+        color: #70283a;
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+    @media (max-width: 900px) {
+        .footer-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 35px;
+        }
+    }
+
+    @media (max-width: 500px) {
+        .footer-grid {
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        .footer__copyright {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+</style>
+
+<footer class="footer">
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <!-- BRAND -->
+            <div class="footer__about">
+                <div class="footer__logo">NOIRÉ</div>
+                <p>
+                    Discover captivating fragrances for every mood,
+                    every space, and every moment.
+                </p>
+            </div>
+
+            <!-- QUICK LINKS -->
+            <div class="footer__widget">
+                <h6>Quick Links</h6>
+                <ul>
+                    <li><a href="home.aspx">Home</a></li>
+                    <li><a href="home.aspx#categories">Collections</a></li>
+                    <li><a href="Product.aspx">Shop</a></li>
+                    <li><a href="#">About Us</a></li>
+                </ul>
+            </div>
+
+            <!-- CUSTOMER SERVICE -->
+            <div class="footer__widget">
+                <h6>Customer Service</h6>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Shipping Information</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+
+            <!-- NEWSLETTER -->
+            <div class="footer__newsletter">
+                <h6>Stay Connected</h6>
+                <p>Discover new scents and updates from NOIRÉ.</p>
+
+                <form action="#">
+                    <input type="email" placeholder="Your email address">
+                    <button type="submit">Subscribe</button>
+                </form>
+
+                <div class="footer__social">
+                    <a href="#">Instagram</a>
+                    <a href="#">Facebook</a>
+                    <a href="#">Pinterest</a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- COPYRIGHT -->
+        <div class="footer__copyright">
+            <p>&copy; <%= DateTime.Now.Year %> NOIRÉ. All rights reserved.</p>
+            <span>THE ART OF FRAGRANCE</span>
+        </div>
+
+    </div>
+</footer>
+<!-- END FOOTER -->
+
+    </form>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
